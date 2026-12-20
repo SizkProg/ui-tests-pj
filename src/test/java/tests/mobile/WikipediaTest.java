@@ -18,7 +18,6 @@ import static org.testng.Assert.*;
 
 public class WikipediaTest {
     private AndroidDriver driver;
-    private SearchPage search;
 
     @BeforeMethod(groups = "mobile")
     public void startWikipedia() throws MalformedURLException {
@@ -33,7 +32,6 @@ public class WikipediaTest {
             options.setUdid(Config.get("udid"));
         }
         driver = new AndroidDriver(URI.create(Config.get("appiumUrl")).toURL(), options);
-        search = new HomePage(driver).openSearch();
     }
 
     @DataProvider
@@ -43,12 +41,14 @@ public class WikipediaTest {
 
     @Test(groups = "mobile", dataProvider = "cities")
     public void searchFindsCity(String city) {
+        SearchPage search = new HomePage(driver).openSearch();
         search.searchFor(city);
         assertEquals(search.firstResult(), city);
     }
 
     @Test(groups = "mobile")
     public void clearButtonRemovesQuery() {
+        SearchPage search = new HomePage(driver).openSearch();
         search.searchFor("Berlin");
         assertEquals(search.firstResult(), "Berlin");
         search.clearQuery();
@@ -57,6 +57,7 @@ public class WikipediaTest {
 
     @Test(groups = "mobile")
     public void openedArticleHasCorrectTitle() {
+        SearchPage search = new HomePage(driver).openSearch();
         search.searchFor("London");
         ArticlePage article = search.openFirstResult();
         assertEquals(article.title(), "London");
