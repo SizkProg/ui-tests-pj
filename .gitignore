@@ -1,0 +1,10 @@
+target/
+.local/
+.idea/
+*.iml
+*.apk
+*.log
+.vscode/
+.classpath
+.project
+.settings/
